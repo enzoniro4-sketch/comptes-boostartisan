@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f5f5f7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Comptes">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
-<meta name="ba-version" content="v5.33-r4">
+<meta name="ba-version" content="v5.35-r4">
 <style>/* --- version rapide : ce qui s'ajoute à la page (rien d'autre ne change) --- */
 #ba-etat{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;max-width:calc(100vw - 24px);background:#1d1d1f;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;line-height:1.35;z-index:60;box-shadow:0 4px 18px rgba(0,0,0,.22);text-align:center}
 #ba-etat.ko{background:#8e1b1b}
@@ -79,7 +79,8 @@ main h2{font-size:13px;font-weight:600;color:var(--gris);margin:22px 0 8px}main 
 .ligne{display:flex;align-items:flex-start;gap:12px}
 .dot{width:10px;height:10px;border-radius:50%;background:#c8c8cd;flex:0 0 10px;margin-top:7px}.dot.vert{background:var(--vert)}.dot.rouge{background:var(--rouge)}.dot.orange{background:#d98400}.dot.bleu{background:var(--bleu)}
 .qui{flex:1 1 auto;min-width:0}
-.nom{font-weight:600;font-size:16px}.nom a{color:var(--txt);text-decoration:none}.nom a:hover{text-decoration:underline}.nom small{font-weight:400;color:var(--gris);font-size:13px;margin-left:8px}
+.nom{font-weight:600;font-size:16px}.nom a{color:var(--txt);text-decoration:none}
+.gads{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:6px 12px;min-height:34px;border-radius:8px;background:var(--bleu);color:#fff;font-size:14px;font-weight:600;text-decoration:none}.gads:hover{background:var(--bleut)}.gads:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}.nom a:hover{text-decoration:underline}.nom small{font-weight:400;color:var(--gris);font-size:13px;margin-left:8px}
 .etat{font-size:14px;color:var(--gris);margin-top:2px}.etat b{color:var(--txt);font-weight:600}
 .chiffres{font-size:14px;color:var(--gris);text-align:right;white-space:nowrap;line-height:1.5}.chiffres b{color:var(--txt);font-weight:600}
 .chiffres .cpd{font-weight:700}.chiffres .cpd.rouge{color:var(--rouge)}.chiffres .cpd.orange{color:var(--orange)}.chiffres .cpd.vert{color:var(--vert)}.chiffres .cpd.gris{color:var(--gris);font-weight:500}
@@ -199,6 +200,38 @@ main h2{font-size:13px;font-weight:600;color:var(--gris);margin:22px 0 8px}main 
   .pb .bb .b{width:100%}
   .pub .pg{text-align:left;white-space:normal;flex:1 1 100%;padding-left:20px}
   .pub .pact{flex:1 1 100%}.pub .pact .b{flex:1}
+}
+/* v5.35 : « Ce soir », verdict, « Ce que je ferais » */
+.soir{background:var(--blanc);border-radius:16px;padding:16px 18px 14px;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.soir-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 12px}.soir-tete h2{font-size:22px;font-weight:700;color:var(--txt);margin:0}.soir-tete p{margin:0;color:var(--gris);font-size:14px}.soir-tete p b{color:var(--txt)}
+.vtuiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.vt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--trait);border-top:4px solid #c8c8cd;border-radius:12px;background:var(--blanc);padding:8px 10px;font:inherit;color:var(--txt);cursor:pointer;text-align:left;min-height:62px}
+.vt b{font-size:24px;line-height:1.1;font-weight:700}.vt span{font-size:13px;color:var(--gris2);line-height:1.25}
+.vt.rouge{border-top-color:var(--rouge)}.vt.rouge b{color:var(--rouge)}.vt.orange{border-top-color:#d98400}.vt.orange b{color:var(--orange)}.vt.vert{border-top-color:var(--vert)}.vt.vert b{color:var(--vert)}.vt.bleu{border-top-color:var(--bleu)}.vt.bleu b{color:var(--bleut)}.vt.gris b{color:var(--gris2)}
+.vt:hover{background:var(--grisf)}.vt.on{background:var(--bleuf);border-color:var(--bleu);border-top-width:4px}.vt:disabled{opacity:.45;cursor:default;background:var(--blanc)}.vt:focus-visible,.gn:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.geste{border-left:5px solid #c8c8cd;padding:2px 0 2px 12px;margin:0 0 14px}.geste.rouge{border-left-color:var(--rouge)}.geste.orange{border-left-color:#d98400}.geste.vert{border-left-color:var(--vert)}.geste.bleu{border-left-color:var(--bleu)}
+.gt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:0 0 4px}.gt i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--txt);color:#fff;font-size:13px;font-weight:700}
+.geste.rouge .gt i{background:var(--rouge)}.geste.orange .gt i{background:#d98400}.geste.vert .gt i{background:var(--vert)}.geste.bleu .gt i{background:var(--bleu)}
+.gt b{font-size:16px;font-weight:700}.gt .n{font-size:13px;font-weight:700;color:var(--gris2);background:var(--chip);border-radius:999px;padding:1px 8px}.gt small{flex:1 1 100%;color:var(--gris);font-size:13px;padding-left:30px}
+.gl{display:flex;align-items:center;gap:10px;padding:6px 0 6px 30px;border-top:1px solid var(--trait)}.gt+.gl{border-top:0}
+.gn{flex:0 0 230px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;font-weight:600;color:var(--txt);text-align:left;cursor:pointer}.gn:hover{color:var(--bleut);text-decoration:underline}
+.gf{flex:1 1 auto;min-width:0;color:var(--gris2);font-size:14px}.ga{flex:0 0 auto;display:flex;gap:6px}
+.soir-rien{color:var(--gris);font-size:14px;margin:4px 0 0}.soir-vagues{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--trait);color:var(--gris);font-size:14px}.soir-vagues .b .pt{margin-right:6px}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0 22px;font-size:14px;color:var(--gris2);line-height:1.45}.verdict b{color:var(--txt);font-weight:700}
+.vpill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--grisf);color:var(--gris2);white-space:nowrap}
+.verdict.vert .vpill{background:var(--vertf);color:var(--vert)}.verdict.orange .vpill{background:var(--orangef);color:#7a3e00}.verdict.rouge .vpill{background:var(--rougef);color:var(--rouget)}.verdict.bleu .vpill{background:var(--bleuf);color:var(--bleut)}
+.pb.faire{background:var(--grisf);color:var(--txt);border-left:5px solid #c8c8cd}.pb.faire .t b{font-weight:700}.pb.faire.f-rouge{border-left-color:var(--rouge)}.pb.faire.f-orange{border-left-color:#d98400}.pb.faire.f-vert{border-left-color:var(--vert)}.pb.faire.f-bleu{border-left-color:var(--bleu)}
+.pb.faire .bb{margin-top:8px}.pb.faire .bb small{display:inline-block;margin-left:6px}
+.proposer{margin:2px 0 14px}.proposer>.b.plus{width:100%;margin:0 0 10px}
+.grp-soir{font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:20px 0 8px;padding-left:8px;border-left:4px solid var(--gris);color:var(--gris)}.grp-soir.rouge{border-color:var(--rouge);color:var(--rouge)}.grp-soir.orange{border-color:var(--orange);color:var(--orange)}.grp-soir.vert{border-color:var(--vert);color:var(--vert)}.grp-soir.bleu{border-color:var(--bleu);color:var(--bleut)}
+.carte,.soir,#liste-opt{scroll-margin-top:12px}.carte.flash{animation:flash 1.8s ease-out}@keyframes flash{0%,35%{box-shadow:0 0 0 4px var(--bleu)}100%{box-shadow:0 1px 3px rgba(0,0,0,.06)}}
+.retour-soir{position:fixed;right:18px;bottom:18px;z-index:20;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--txt);color:#fff;font:inherit;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}.retour-soir[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.carte.flash{animation:none;box-shadow:0 0 0 4px var(--bleu)}}
+@media (max-width:760px){
+  .soir{padding:12px}.soir-tete h2{font-size:20px}
+  .vtuiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.vt{min-height:54px;padding:6px 8px}.vt b{font-size:20px}.vt span{font-size:12px}
+  .gt small{padding-left:0}.gl{flex-wrap:wrap;gap:4px 8px;padding-left:0}.gn{flex:1 1 100%;white-space:normal}.gf{flex:1 1 100%}.ga{flex:1 1 100%}.ga .b{flex:1 1 0}
+  .verdict{margin-left:0}.retour-soir{right:12px;bottom:12px}
 }</style></head>
 <body>
 <div class="barre" id="barre"></div>
@@ -209,6 +242,7 @@ main h2{font-size:13px;font-weight:600;color:var(--gris);margin:22px 0 8px}main 
 <div id="bandeau"></div>
 <div id="attente" class="attente">Je lis le tableau (10 à 20 secondes)…</div>
 <div id="cartes"></div>
+<button type="button" id="retour-soir" class="retour-soir" data-retour-soir="1" hidden>↑ Ce soir</button>
 <div id="clics" class="clics" style="display:none"><b>Tes clics d'aujourd'hui</b> <span id="clics-n"></span><ul id="clics-liste"></ul></div>
 </main>
 </div>
@@ -290,12 +324,12 @@ var QRBA = (function(){
   }
   return { matrice: matrice, svg: svg };
 })();
-/* Les comptes — VERSION RAPIDE v5.33-r4 (page fixe sur notre domaine, hors du tableau). Fabriquée par plan/comptes-rapide-1011/construire_comptes_rapide.py :
+/* Les comptes — VERSION RAPIDE v5.35-r4 (page fixe sur notre domaine, hors du tableau). Fabriquée par plan/comptes-rapide-1011/construire_comptes_rapide.py :
    la page des comptes n'est PAS réécrite ; ce bloc remplace seulement son fil avec le tableau (google.script.run → envoi direct au tableau, avec le code d'Enzo gardé sur l'appareil)
    et montre tout de suite les derniers chiffres lus, en gris, pendant que le tableau est relu. Tant que les chiffres sont en gris, aucun ordre ne part. */
 (function(){
   var TABLEAU = 'https://script.google.com/macros/s/AKfycbzDQYLSrRFEjoDronAiSy7mOEo3GDRHRl5AKkUcAbD7p-CUZFw1MiHEH7AIA31Eqa1p/exec', LIER = 'https://script.google.com/macros/s/AKfycbzDQYLSrRFEjoDronAiSy7mOEo3GDRHRl5AKkUcAbD7p-CUZFw1MiHEH7AIA31Eqa1p/exec?x=rapide', FORM = 'https://script.google.com/macros/s/AKfycbwDgwfesj-aTaYtcUutatJAJhfrb3xmD4hkWKDnZTeQdh7ZHUVOKqjYkiuDy9Qbt8_N/exec?f=1', CLE_CODE = 'ba_comptes_code', NOM_CACHE = 'ba-comptes-donnees', CLE_SECOURS = 'ba_comptes_donnees';
-  var R = window.__RAPIDE__ = { version: 'v5.33-r4', code: '', perime: false, frais: false, echec: '', recu: 0, duree: 0, envois: 0, encadre: false };
+  var R = window.__RAPIDE__ = { version: 'v5.35-r4', code: '', perime: false, frais: false, echec: '', recu: 0, duree: 0, envois: 0, encadre: false };
   /* 0. Jamais à l'intérieur de la page de quelqu'un d'autre : dans un cadre posé par une autre adresse, la page ne lit pas le code, ne demande rien au tableau, n'envoie aucun ordre.
         (Un cadre posé par notre propre adresse reste permis : c'est notre essai en largeur de téléphone.) */
   var ENCADRE = false; try { ENCADRE = window.top !== window.self && window.top.location.origin !== window.location.origin; } catch (e) { ENCADRE = true; }
@@ -551,13 +585,14 @@ var QRBA = (function(){
 })();
 </script>
 <script>
-/* Les comptes v5.33 (05/12/2026 09 h 40 UTC) — fabriquée par plan/construire_comptes.py depuis MAQUETTE-COMPTES.md (9 pièces) + CATALOGUE-ALERTES.md.
+/* Les comptes v5.35 (18/12/2026 01 h 54 UTC) — fabriquée par plan/construire_comptes.py depuis MAQUETTE-COMPTES.md (9 pièces) + CATALOGUE-ALERTES.md.
    Page EN DIRECT : tout est relu dans le tableau à chaque ouverture (optimiserDonnees) ; un clic = un ordre écrit dans le tableau (optimiserOrdre),
    appliqué par le script Google Ads (xx h 19 : arrêter, rallumer, budget) ou le robot (xx h 43 : nouvelle pub, allumage, site). Annuler tant que ce n'est pas appliqué.
    Comptage (Enzo 29/10) : une demande = un appel OU un formulaire reçu au tableau. Chiffres d'un compte = toute la période dès que le relevé Google les fournit (D.periode = 'total'), sinon 30 jours, et la page le dit. */
 var CODE = '', D = null, FILTRE = '', SOUVENIR = {}, OUV = { pb: {}, pubs: {}, volet: {} }, CLICS_LOCAUX = [];
 var U = '__u=5357573647', DEXEM = 'https://app.dexem.com/google_ads_client_accounts';
 var SEUIL_ROUGE = 90, SEUIL_OK = 70, SEUIL_60 = 60, MIN_DEPENSE = 150, RETARD_ORDRE = 90, RETARD_ROBOT = 120, RELEVE_VIEUX = 120, GOOGLE_MIN = 5;
+var SEUIL_TRES_BIEN = 45, PLEIN_BUDGET = 0.85, MIN_CONV_MONTER = 5;   /* v5.35 : « monter le budget » = 45 € la conv au plus, 5 conv au moins sur 30 jours, 85 % du budget dépensé sur 7 jours (Karl Lambert, 53 % des recherches perdues faute de budget chez Google, en dépense 89 %) */
 var CAT = {"1": {"f": "Branchement cassé", "t": "Le téléphone Dexem n'est pas relié : les appels ne sont pas comptés.", "b": "Brancher Dexem clic « Autoriser » = toi"}, "2": {"f": "Branchement cassé", "t": "Google compte X demandes, le tableau aucune : formulaire ou téléphone pas branché.", "b": "Vérifier le branchement"}, "3": {"f": "Branchement cassé", "t": "Facturé : X demandes ; Google n'en voit que Y : les appels ne remontent pas.", "b": "Vérifier le branchement"}, "4": {"f": "Branchement cassé", "t": "Allumage bloqué : Dexem n'est pas relié. Les pubs attendent.", "b": "Brancher Dexem"}, "5": {"f": "Trop cher", "t": "La pub « Y » a coûté Z € pour N demandes (X € la demande sur le compte).", "b": "Arrêter « Y »"}, "6": {"f": "Trop cher", "t": "X € dépensés pour 0 demande.", "b": "Arrêter les pubs"}, "7": {"f": "Trop cher", "t": "X € la demande : ça rapporte, mais c'est cher (bon = moins de 70 €).", "b": "Baisser le budget à N €/j"}, "8": {"f": "Erreur", "t": "Les pubs demandent X €/j, ton plafond chez Google est Y € : elles ne s'allument pas.", "b": "Monter le plafond ou Baisser un budget"}, "9": {"f": "Erreur", "t": "Google refuse la pub « Y ».", "b": "Corriger la pub"}, "10": {"f": "Erreur", "t": "Le robot a planté sur ce compte (site ou pub).", "b": "Relancer le robot"}, "11": {"f": "Erreur", "t": "Google dépense X €/j au lieu des Y €/j prévus.", "b": "Remettre Y €/j"}, "12": {"f": "Erreur", "t": "Pub allumée mais 0 € dépensé depuis 7 jours : carte, budget ou diffusion.", "b": "Vérifier chez Google carte = toi"}, "13": {"f": "Erreur", "t": "Ton ordre de HH h MM n'est pas appliqué : Google n'est pas passé.", "b": "Réessayer maintenant"}, "14": {"f": "Erreur", "t": "Vendu le JJ/MM par X, mais pas de fiche ou pas de compte Google.", "b": "Créer la fiche compte Google = Céline"}, "15": {"f": "Site à refaire", "t": "Le site est encore à l'ancienne version. Ses pubs ne bougent pas.", "b": "Refaire le site"}, "16": {"f": "Site à refaire", "t": "Le client a changé de métier : X → Y. Site et image à refaire.", "b": "Refaire le site"}, "15bis": {"f": "Site à refaire", "t": "Pas de fiche dans le tableau : il faut créer sa fiche et son site.", "b": "Créer la fiche + le site"}, "17": {"f": "Pub à l'ancienne", "t": "Les pubs sont encore à l'ancienne méthode.", "b": "Lancer la nouvelle pub · 30 €/j"}, "18": {"f": "Message sans réponse", "t": "Le client a écrit le JJ/MM : « … ».", "b": "Répondre réponse proposée"}, "19": {"f": "Message sans réponse", "t": "Céline demande : « … ».", "b": "Répondre à Céline"}, "20": {"f": "À lancer", "t": "Nouveau client, vendu le JJ/MM : site et pub à lancer.", "b": "Lancer site + pub"}, "21": {"f": "À lancer", "t": "Vendu, mais le formulaire n'est pas rempli.", "b": "Relancer le client"}, "22": {"f": "À lancer", "t": "Le site n'est pas commencé.", "b": "Faire le site"}, "23": {"f": "À lancer", "t": "Aucune pub sur ce compte.", "b": "Lancer la nouvelle pub · 30 €/j"}, "24": {"f": "À lancer", "t": "N pubs prêtes, elles attendent ton feu vert.", "b": "Allumer bloqué si Dexem pas relié"}, "25": {"f": "Ça tourne", "t": "X € la demande : ça tourne, rien à toucher.", "b": "aucun"}, "26": {"f": "Ça tourne", "t": "Trop tôt pour juger : X € dépensés. On regarde dans une semaine.", "b": "aucun"}, "27": {"f": "Ça tourne", "t": "Même site que X : ses demandes sont comptées chez X.", "b": "aucun"}, "28": {"f": "Ça tourne", "t": "Coupées aujourd'hui : N pubs (par toi ou par la règle des 90 €).", "b": "Annuler"}, "29": {"f": "En veille", "t": "Ça marchait à X € la demande et tout est en veille.", "b": "Rallumer"}, "30": {"f": "En veille", "t": "N pubs en veille, X € dépensés pour rien.", "b": "Lancer la nouvelle pub · 30 €/j"}, "30bis": {"f": "En veille", "t": "N pubs en veille, X € dépensés pour D demandes (Y € la demande).", "b": "Lancer la nouvelle pub · 30 €/j"}, "31": {"f": "En veille", "t": "N pubs en veille, 0 € dépensé. Rien à faire.", "b": "aucun"}, "32": {"f": "Archivés", "t": "Archivé : ses pubs sont en veille. Rien à faire.", "b": "Remettre actif"}, "33": {"f": "Archivés", "t": "Archivé, mais N pubs encore allumées : le robot les coupe à xx h 43.", "b": "Arrêter maintenant"}, "34": {"f": "En cours (gris, sur n'importe quelle carte)", "t": "Site en train d'être refait par le robot, prêt vers HH h.", "b": "Annuler"}, "35": {"f": "En cours (gris, sur n'importe quelle carte)", "t": "Nouvelle pub en création par le robot, prête vers HH h.", "b": "Annuler"}, "36": {"f": "En cours (gris, sur n'importe quelle carte)", "t": "Ton ordre de HH h MM (arrêter / rallumer / budget) sera appliqué à xx h 19.", "b": "Annuler"}, "37": {"f": "En cours (gris, sur n'importe quelle carte)", "t": "Allumage automatique prévu à xx h 43 dès que Dexem sera relié.", "b": "Bloquer l'allumage"}, "37bis": {"f": "En cours (gris, sur n'importe quelle carte)", "t": "Allumage noté à HH h MM : les pubs s'allument à xx h 43.", "b": "Annuler"}, "38": {"f": "Argent (gris)", "t": "Ce client n'a pas payé ce mois : X € dus depuis le JJ/MM.", "b": "Voir son relevé"}};
 var FAM = [ ['branchement','Branchement cassé','rouge','regler'], ['cher','Trop cher','rouge','regler'], ['erreur','Erreur','rouge','regler'], ['site','Site à refaire','orange','regler'], ['ancienne','Pub à l\'ancienne','orange','regler'], ['message','Message sans réponse','orange','regler'],
             ['lancer','À lancer','bleu','reste'], ['tourne','Ça tourne','vert','reste'], ['veille','En veille','gris','reste'], ['archives','Archivés','gris','reste'], ['tout','Tout le monde','','reste'] ];
@@ -610,7 +645,7 @@ function calculer(D){
       var gC = k.cout_total, gV = k.conv_total, gK = k.cout_conv;   /* exactement les textes de Google Ads (v4.2 du relevé), sinon absents */
       var cT = TOTAL && gC != null && gC !== '' ? Number(String(gC).replace(/\s/g,'').replace(',','.'))||0 : (j.cout30||0);
       var vT = TOTAL && gV != null && gV !== '' ? Number(String(gV).replace(/\s/g,'').replace(',','.'))||0 : (j.conv30||0);
-      var p = { kid: k.campagne_id, nom: k.campagne, on: on, ancienne: anc, budget: Number(k.budget_jour)||0, diffusion: k.diffusion||'', maj: k.maj||'', cout: cT, conv: vT, cout7: j.cout7||0, mc: j.mc_cout||0, mcv: j.mc_conv||0, mp: j.mp_cout||0, mpv: j.mp_conv||0, gCout: gC, gConv: gV, gCpc: gK, ordre: null, ordreBudget: null, retard: false, rouge: false, neuve: /LARGE|EXACT/i.test(k.campagne), coupeeAuj: false, faitAuj: '' };
+      var p = { kid: k.campagne_id, nom: k.campagne, on: on, ancienne: anc, budget: Number(k.budget_jour)||0, diffusion: k.diffusion||'', maj: k.maj||'', cout: cT, conv: vT, cout7: j.cout7||0, c30: j.cout30||0, v30: j.conv30||0, v7: j.conv7||0, mc: j.mc_cout||0, mcv: j.mc_conv||0, mp: j.mp_cout||0, mpv: j.mp_conv||0, gCout: gC, gConv: gV, gCpc: gK, ordre: null, ordreBudget: null, retard: false, rouge: false, neuve: /LARGE|EXACT/i.test(k.campagne), coupeeAuj: false, faitAuj: '' };
       var kp = cid+'|'+k.campagne_id;
       if (ordA[kp+'|pause']) p.ordre = ordA[kp+'|pause']; else if (ordA[kp+'|activer']) p.ordre = ordA[kp+'|activer'];
       if (ordA[kp+'|budget']) p.ordreBudget = ordA[kp+'|budget'];
@@ -685,6 +720,7 @@ function calculer(D){
       if (dVb && nOn && ((conv >= GOOGLE_MIN && demandes === 0) || (fact >= GOOGLE_MIN && conv < fact / 3))) grisDemande(dVb);
       else if (nOn && conv >= GOOGLE_MIN && demandes === 0) pb('2', 'rouge', { xd: pl(Math.round(conv), 'demande') }, Bt('verifier_branchement', { google: Math.round(conv), tableau: 0 }, 'Vérifier le branchement'));
       else if (nOn && fact >= GOOGLE_MIN && conv < fact / 3) pb('3', 'rouge', { xd: pl(fact, 'demande'), y2: Math.round(conv) }, Bt('verifier_branchement', { google: Math.round(conv), tableau: fact }, 'Vérifier le branchement'));   /* v5.13 : facturées seulement (Élégance : 7 demandes dont 2 facturées, Google 1 = pas une panne) */
+      x.dexemKo = !!(l && (actMot === 'attend_dexem' || !dexemOui)); x.brancheKo = x.dexemKo || !!(nOn && fact >= GOOGLE_MIN && conv < fact / 3);   /* v5.35 : chiffres de Google pas sûrs → « Ce que je ferais » ne coupe rien, même quand « Vérifier le branchement » est déjà noté */
       /* Trop cher */
       x.pubs.filter(function(p){ return p.rouge; }).forEach(function(p){ pb('5', 'rouge', { pub: p.nom, z: eur(p.cout), nd: Math.round(p.conv) === 0 ? '0 demande' : pl(Math.round(p.conv), 'demande'), x: eur(cpd), xcompte: demandes ? undefined : '0 demande sur le compte' }, Bt('eteindre', { campagne_id: p.kid, campagne: p.nom }, 'Arrêter « '+p.nom+' »', 'danger')); });
       if (nOnLibre && cout > MIN_DEPENSE && demandes === 0 && !x.pubs.some(function(p){ return p.rouge; }) && !(conv >= GOOGLE_MIN)) pb('6', 'rouge', { x: eur(cout) }, Bt('arreter_tout', {}, 'Arrêter les pubs', 'danger'));
@@ -748,6 +784,8 @@ function calculer(D){
     /* v5.21 : touchée aujourd'hui = un ordre noté, un geste dans le panier, un geste fait aujourd'hui, ou une nouvelle pub demandée */
     x.touche = x.pubs.some(function(p){ return !!(p.ordre || p.ordreBudget || p.panier || p.panierBudget || p.faitAuj); }) || /^(oui|en_cours)/i.test(String((l && l.nouvelle_structure) || '')) || x.gris.some(function(g){ return /✔|not[ée]|panier|xx h 19|xx h 43/i.test(String(g.t || '')); });
     x.notes = (D.notes||{})[cid] || [];
+    var dmA = (D.demandes||{})[cid] || {}, dmT = (D.demandes_total||{})[cid] || {}; x.derniere = [String(dmA.derniere||''), String(dmT.derniere||'')].sort().pop();   /* v5.35 : la dernière demande reçue au tableau */
+    x.v = verdictDe(x); x.faire = faireDe(x, x.v);   /* v5.35 : le verdict des 30 derniers jours et LE geste du soir */
     cartes.push(x);
   });
   var ordreCoul = { rouge: 0, orange: 1, bleu: 2, vert: 3, gris: 4 };
@@ -755,9 +793,162 @@ function calculer(D){
   var tot = { comptes: 0, on: 0, pubs: 0, budget: 0, cout: 0, demandes: 0, fam: {} }; FAM.forEach(function(f){ tot.fam[f[0]] = 0; });
   cartes.forEach(function(x){ var reglerF = {}; FAM.forEach(function(f){ if (f[3] === 'regler') reglerF[f[0]] = 1; }); x.familles.forEach(function(f){ if (reglerF[f]) tot.fam[f]++; }); if (!reglerF[x.famille]) tot.fam[x.famille]++; tot.fam.tout++; if (x.archive) return; tot.comptes++; tot.on += x.n.on; tot.pubs += x.n.pubs; tot.budget += x.n.budgetOn; tot.cout += x.n.cout; tot.demandes += x.n.demandes; });
   tot.cpd = tot.demandes ? tot.cout / tot.demandes : 0;
+  tot.v = {}; VERDICTS.forEach(function(v){ tot.v[v[0]] = 0; }); cartes.forEach(function(x){ if (x.archive && !x.n.on) return; tot.v[x.v.k] = (tot.v[x.v.k]||0) + 1; });   /* v5.35 : les 6 tuiles de « Ce soir » */
   var opt = optDe(cartes); tot.opt = { optimiser: opt.optimiser.filter(function(it){ return it.as.length; }).length }; tot.optTous = opt.optimiser.length;
   return { cartes: cartes, tot: tot, releve: releveGlobal, total: TOTAL, opt: opt };
 }
+
+/* ---------- v5.35 (18/12/2026, Enzo 00 h 45 UTC : « prends le meilleur des deux sites… la partie le plus important ce soir, je veux que ce soit mieux fait, que je puisse comprendre mieux ce qui se passe, là c'est brouillon et illisible… toi à ma place, réfléchis au meilleur à tous les niveaux ») ----------
+   LE VERDICT d'un compte = les 30 derniers jours chez Google de ses pubs ALLUMÉES (tout le compte s'il est en veille) : Ça marche (70 € la conv au plus) · À surveiller (70 à 90 €) · Trop cher (plus de 90 €, 150 € et plus sans conv, ou une pub à 90 € sans conv) ·
+   Bloqué chez Google (carte 12 : pubs allumées, plus d'affichage ; sauf « peu de recherches ») · Trop tôt (moins de 150 € sans conv) · À l'arrêt (aucune pub allumée). Seuils = ceux de la page et de REGLES (moins de 70 € jamais coupée, plus de 90 € sur 30 jours coupée, par pub, jamais le compte).
+   « CE QUE JE FERAIS » = UN geste par compte, le plus urgent d'abord, toujours sur UNE pub (jamais le budget partagé à parts égales) : débloquer chez Google · réessayer un ordre pas appliqué · arrêter la pub à plus de 90 € la conv ·
+   nouvelle campagne (pubs à l'ancienne, chères) · baisser le budget de la pub entre 70 et 90 € · vérifier d'abord (Dexem pas relié, Google voit moins de demandes que le tableau, peu de recherches, dépense sans conv : on ne coupe rien) · à lancer (cartes 20 à 24) ·
+   à proposer aux clients : monter le budget de la meilleure pub d'un compte à 45 € la conv au plus qui dépense tout son budget, relancer un compte en veille (cartes 29, 30). Panier pas envoyé et ordres notés : à part.
+   Relu par un 2e assistant le 18/12 (note 5,5/10) puis corrigé : parts égales → une pub ; « Rallumer » seulement la carte 29 (les arrêts du 24/11 étaient voulus) ; branchement protégé même après la note ; libellés de Google par type ; verdict sur les pubs allumées ; panier à part ;
+   cartes 13, 20-24, 30 reprises ; « tout le budget part » sur les pubs allumées ; « en N jours » pour un compte lancé il y a moins de 30 jours ; « PEU DE RECHERCHES » où qu'il soit ; phrases plus courtes ; 3 lignes par geste ; « À proposer aux clients » replié.
+   Le tableau « Ce soir » range les comptes par geste ; un nom = un bouton vers SA carte, où le bouton bleu fait le geste (1 clic = 1 ordre, Noté + Annuler, comme partout). Aucun ordre ne part du tableau « Ce soir ». */
+var VERDICTS = [ ['bloque','Bloqué chez Google','rouge'], ['cher','Trop cher','rouge'], ['surveiller','À surveiller','orange'], ['marche','Ça marche','vert'], ['tot','Trop tôt','bleu'], ['arret','À l\'arrêt','gris'] ];
+var GESTES_SOIR = [
+  ['debloquer','Débloquer chez Google','rouge','Pubs allumées, mais Google ne les montre plus : c\'est toi, chez Google.'],
+  ['reessayer','Ordres pas appliqués','rouge','Google n\'est pas passé : réessaie.'],
+  ['arreter','Arrêter les pubs trop chères','rouge','Plus de 90 € la conv sur 30 jours : la règle dit de couper.'],
+  ['nouvelle','Passer à la nouvelle campagne','orange','Pubs à l\'ancienne méthode, et trop chères.'],
+  ['baisser','Baisser le budget d\'une pub','orange','Entre 70 et 90 € la conv : moins de budget sur cette pub.'],
+  ['verifier','Vérifier avant de toucher','orange','Les chiffres de Google ne sont pas sûrs : on ne coupe rien.'],
+  ['lancer','À lancer','bleu','Nouveaux clients, pubs prêtes, comptes sans pub.'],
+  ['monter','Monter le budget d\'une pub','vert','45 € la conv au plus, et tout son budget part.', 'proposer'],
+  ['rallumer','Comptes en veille à relancer','bleu','Tout est en veille : à relancer si le client suit.', 'proposer'],
+  ['panier','Dans ton panier, pas encore envoyé','bleu','Envoie le panier, en haut de la page, pour que ça parte.', 'etat'],
+  ['fait','Fait ce soir','vert','Notés : Google les applique à xx h 19.', 'etat'] ];
+var SANS_GESTE = [ ['rien','Ça marche : rien à toucher','vert','marche','marchent'], ['patience','À surveiller : on regarde la semaine prochaine','orange','à surveiller','à surveiller'], ['attendre','Trop tôt pour juger','bleu','trop tôt pour juger','trop tôt pour juger'], ['veille','À l\'arrêt : rien à faire','gris','à l\'arrêt','à l\'arrêt'] ];
+var MOT_GOOGLE = { refuse: 'paiement refusé', suspendu: 'compte suspendu', identite: 'vérification d\'identité', autre: 'message de Google' };
+function verdictLib(k){ var v = VERDICTS.filter(function(q){ return q[0] === k; })[0]; return v ? v[1] : ''; }
+function gesteDef(g){ return GESTES_SOIR.filter(function(q){ return q[0] === g; })[0] || SANS_GESTE.filter(function(q){ return q[0] === g; })[0] || [g, g, 'gris', '']; }
+function verdictDe(x){
+  var r = { c30: 0, v30: 0, c7: 0, v7: 0, a30: 0, av30: 0, cpd: 0, k: 'arret', jours: 30 };
+  (x.pubs||[]).forEach(function(p){ var c = Number(p.c30)||0, v = Number(p.v30)||0; r.a30 += c; r.av30 += v; if (p.onEff) { r.c30 += c; r.v30 += v; r.c7 += Number(p.cout7)||0; r.v7 += Number(p.v7)||0; } });
+  if (!x.n.on) { r.c30 = r.a30; r.v30 = r.av30; }
+  r.cpd = r.v30 > 0 ? r.c30 / r.v30 : 0;
+  r.seules = !!(x.n.on && r.a30 > r.c30 + 0.5);   /* des pubs en veille ont dépensé ces 30 jours : le verdict ne parle que des allumées */
+  var F = (D && D.fenetre) || {}, lance = String((x.c && x.c.lance) || '').slice(0, 10);
+  if (lance && F.hier && F.d30 && lance > F.d30 && lance <= F.hier) r.jours = Math.max(1, Math.round((Date.parse(F.hier) - Date.parse(lance)) / 864e5) + 1);
+  r.sur = r.jours < 30 ? 'en '+r.jours+' jour'+(r.jours > 1 ? 's' : '') : 'sur 30 jours';
+  var arr = ((D && D.arret) || {})[x.cid] || null; r.peuDeRecherches = !!(arr && /PEU DE RECHERCHES/i.test(String(arr.texte||'')));
+  if (!x.n.on) r.k = 'arret';
+  else if (x.pbs.some(function(a){ return a.n === '12'; }) && !r.peuDeRecherches) r.k = 'bloque';
+  else if (r.v30 > 0) r.k = r.cpd <= SEUIL_OK ? 'marche' : (r.cpd <= SEUIL_ROUGE ? 'surveiller' : 'cher');
+  else r.k = (r.c30 >= MIN_DEPENSE || x.pubs.some(function(p){ return p.onEff && p.c30 >= SEUIL_ROUGE; })) ? 'cher' : 'tot';
+  return r;
+}
+function faireDe(x, v){
+  var B = function(type, extra, texte, cls){ return Object.assign({ type: type, siret: x.siret, compte_id: x.cid, nom: x.nom, texte: texte, cls: cls||'' }, extra||{}); };
+  var pbN = function(n){ return x.pbs.filter(function(a){ return a.n === n; })[0] || null; };
+  var conv = function(n){ return n > 0 ? nconv(n)+' conv' : 'aucune conv'; };
+  var parMois = function(d){ return Math.round(d * 30.4 / 10) * 10; };
+  var libres = x.pubs.filter(function(p){ return p.onEff && p.libre; });
+  var auPanierCompte = (typeof PANIER !== 'undefined' ? PANIER : []).some(function(it){ return it && it.compte_id === x.cid && it.o && /^(eteindre|rallumer|budget|nouvelle|activer|archiver|arreter_tout)/.test(String(it.o.type||'')); });
+  if (auPanierCompte || x.pubs.some(function(p){ return p.panier || p.panierBudget; })) return { g: 'panier', t: 'c\'est dans ton panier, pas encore envoyé : envoie le panier.', court: 'dans ton panier, pas encore envoyé', b: null };
+  var a13 = pbN('13'); if (a13) return { g: 'reessayer', t: a13.t, court: a13.t.replace(/\.$/, ''), b: a13.b };
+  if (x.pubs.some(function(p){ return p.ordre || p.ordreBudget; })) return { g: 'fait', t: 'c\'est noté : Google l\'applique à xx h 19.', court: 'noté, Google l\'applique à xx h 19', b: null };
+  if (x.archive && x.n.on) return { g: 'arreter', t: 'arrêter ses pubs : il est archivé, mais '+pubsMot(x.n.on)+' tourne'+(x.n.on > 1 ? 'nt' : '')+' encore.', court: 'archivé, '+pubsMot(x.n.on)+' encore allumée'+(x.n.on > 1 ? 's' : ''), b: B('arreter_tout', {}, 'Arrêter maintenant', 'danger') };
+  if (v.k === 'arret') {
+    var a29 = pbN('29');
+    if (a29 && !x.archive) { var best = x.pubs.filter(function(p){ return !p.onEff && p.conv > 0; }).sort(function(p, q){ return (p.ancienne - q.ancienne) || (p.cout / p.conv - q.cout / q.conv); })[0] || null;
+      return { g: 'rallumer', t: 'rallumer'+(best ? ' « '+best.nom+' »' : '')+', si le client suit.', court: a29.t.replace(/^Ça marchait/, 'marchait').replace(/\s*et tout est en veille\.?\s*$/, ''), b: best ? { volet: 'rallumer', kid: best.kid, texte: 'Rallumer cette pub' } : { ouvrir: 'pubs', texte: 'Voir ses pubs' } }; }
+    var aL = ['24', '20', '22', '23', '21'].map(pbN).filter(function(a){ return a && a.b; })[0];
+    if (aL) return { g: 'lancer', t: aL.t, court: aL.t.replace(/\.$/, ''), b: aL.b };
+    var a30 = pbN('30') || pbN('30bis');
+    if (a30 && a30.b && !x.archive) return { g: 'rallumer', t: 'nouvelle campagne, si le client suit : '+a30.t.charAt(0).toLowerCase()+a30.t.slice(1), court: a30.t.replace(/\.$/, ''), b: a30.b };
+    return { g: 'veille', t: 'rien, tout est en veille.', court: '', b: null };
+  }
+  if (v.k === 'bloque') { var arr = (D.arret||{})[x.cid] || null, pgo = (D.google||{})[x.cid] || null;
+    var court = arr ? 'plus aucun affichage depuis le '+(jm(arr.depuis) || '?') : 'pubs allumées, 0 € dépensé en 7 jours';
+    if (pgo) court += ' · Google : « '+(MOT_GOOGLE[pgo.type] || 'message de Google')+' » le '+jm(pgo.quand);
+    return { g: 'debloquer', t: 'débloquer chez Google : '+court+'.', court: court, b: { lien: lienCompte(x.c), texte: 'Ouvrir son Google Ads ↗', aide: 'carte, paiement ou vérification = toi' } }; }
+  if (x.dexemKo) { var aD = pbN('4') || pbN('1'); return { g: 'verifier', t: 'brancher Dexem d\'abord : ses appels ne sont pas comptés. Ne coupe rien.', court: 'Dexem pas relié : ses appels ne sont pas comptés', b: aD ? aD.b : null }; }
+  if (x.brancheKo) return { g: 'verifier', t: 'ne rien couper : Google voit moins de demandes que le tableau.', court: 'Google voit moins de demandes que le tableau', b: null };
+  if (v.peuDeRecherches) return { g: 'verifier', t: 'agrandir la zone : presque personne ne cherche dans sa zone.', court: 'peu de recherches dans sa zone', b: sansFiche(x) ? { lien: lienCompte(x.c), texte: 'Ouvrir son Google Ads ↗' } : B('nouvelle', {}, 'Nouvelle campagne (zone plus grande)') };
+  var cheres = libres.filter(function(p){ return p.c30 >= SEUIL_ROUGE && (!(p.v30 > 0) || p.c30 / p.v30 > SEUIL_ROUGE); }).sort(function(p, q){ return (q.c30 - q.v30 * SEUIL_OK) - (p.c30 - p.v30 * SEUIL_OK); });
+  if (cheres.length) { var p0 = cheres[0], autres = cheres.length - 1;
+    return { g: 'arreter', t: 'arrêter « '+p0.nom+' » : '+eur(p0.c30)+' pour '+conv(p0.v30)+' '+v.sur+'.'+(x.n.on === 1 ? ' C\'est sa dernière pub allumée.' : (autres ? ' Puis '+autres+' autre'+(autres > 1 ? 's' : '')+'.' : '')), court: (p0.v30 > 0 ? eur(p0.c30 / p0.v30)+' la conv' : eur(p0.c30)+' sans conv')+' · « '+p0.nom+' »', b: B('eteindre', { campagne_id: p0.kid, campagne: p0.nom }, 'Arrêter cette pub') }; }
+  if (v.k === 'cher' || v.k === 'surveiller') {
+    var prixV = v.v30 > 0 ? eur(v.cpd)+' la conv' : eur(v.c30)+' sans conv';
+    if (pbN('17') && !sansFiche(x)) return { g: 'nouvelle', t: 'lancer la nouvelle campagne : ses pubs sont à l\'ancienne méthode.', court: 'pubs à l\'ancienne · '+prixV, b: B('nouvelle', {}, 'Nouvelle campagne') };
+    var pires = libres.filter(function(p){ return p.v30 > 0 && p.c30 / p.v30 > SEUIL_OK; }).sort(function(p, q){ return (q.c30 / q.v30) - (p.c30 / p.v30); });
+    if (pires.length) { var pb0 = pires[0], cp0 = pb0.c30 / pb0.v30, nb0 = Math.max(1, Math.round(pb0.budgetEff * SEUIL_OK / cp0));
+      if (nb0 < pb0.budgetEff) return { g: 'baisser', t: 'baisser « '+pb0.nom+' » de '+nb(pb0.budgetEff)+' à '+nb0+' €/j : '+eur(cp0)+' la conv.', court: eur(cp0)+' la conv · « '+pb0.nom+' » '+nb(pb0.budgetEff)+' → '+nb0+' €/j', b: { volet: 'budget_pub', kid: pb0.kid, val: nb0, texte: 'Baisser à '+nb0+' €/j' } }; }
+    if (!(v.v30 > 0) && v.c30 >= MIN_DEPENSE) return { g: 'verifier', t: 'regarder chez Google : '+eur(v.c30)+' '+v.sur+', aucune conv.', court: eur(v.c30)+' '+v.sur+', aucune conv', b: { lien: lienCompte(x.c), texte: 'Ouvrir son Google Ads ↗' } };
+    return { g: 'patience', t: 'rien pour l\'instant : on regarde la semaine prochaine.', court: '', b: null };
+  }
+  if (v.k === 'marche') {
+    var plein = x.n.budgetOn > 0 && v.c7 >= PLEIN_BUDGET * x.n.budgetOn * 7;   /* le COMPTE dépense tout son budget, à 45 € la conv au plus, avec 5 conv au moins… */
+    var bonnes = (plein && v.cpd <= SEUIL_TRES_BIEN && v.v30 >= MIN_CONV_MONTER) ? libres.filter(function(p){ return p.v30 >= 3 && p.c30 / p.v30 <= SEUIL_TRES_BIEN && p.budgetEff > 0 && p.cout7 >= PLEIN_BUDGET * p.budgetEff * 7; }).sort(function(p, q){ return (p.c30 / p.v30) - (q.c30 / q.v30) || q.v30 - p.v30; }) : [];   /* …et on monte SA meilleure pub, qui dépense aussi tout son budget */
+    if (bonnes.length) { var p1 = bonnes[0], b1 = p1.budgetEff, nm = Math.min(500, Math.max(Math.ceil(b1 + 5), Math.round(b1 * 1.3)));
+      return { g: 'monter', t: 'monter « '+p1.nom+' » de '+nb(b1)+' à '+nb(nm)+' €/j (+'+parMois(nm - b1)+' €/mois), si le client est d\'accord.', court: eur(p1.c30 / p1.v30)+' la conv · « '+p1.nom+' » '+nb(b1)+' → '+nb(nm)+' €/j', b: { volet: 'budget_pub', kid: p1.kid, val: nm, texte: 'Monter à '+nb(nm)+' €/j' } }; }
+    return { g: 'rien', t: 'rien, ça marche.', court: '', b: null };
+  }
+  return { g: 'attendre', t: 'attendre : trop tôt pour juger.', court: '', b: null };
+}
+function gesteSoir(x){ var f = x.faire; return (f && f.b && f.g !== 'fait' && f.g !== 'panier') ? [{ c: gesteDef(f.g)[2], t: f.t, b: f.b, n: 'soir' }] : []; }
+function verdictHtml(x){
+  var v = x.v; if (!v) return ''; var V = VERDICTS.filter(function(q){ return q[0] === v.k; })[0] || VERDICTS[5];
+  var qui = v.seules ? 'pubs allumées : ' : '';
+  var t30 = v.c30 > 0 ? (v.v30 > 0 ? qui+'<b>'+eur(v.cpd)+'</b> la conv '+v.sur+' ('+eur(v.c30)+' · '+nconv(v.v30)+' conv)' : qui+'<b>'+eur(v.c30)+'</b> '+v.sur+', aucune conv') : 'rien dépensé '+v.sur;
+  var t7 = v.c7 > 0 ? '7 jours : '+eur(v.c7)+' · '+nconv(v.v7)+' conv' : (x.n.on ? '7 jours : rien dépensé' : '');
+  var an = x.derniere && D && D.quand && x.derniere.slice(0, 4) !== String(D.quand).slice(0, 4) ? '/'+x.derniere.slice(0, 4) : '';
+  var dd = x.derniere ? 'dernière demande reçue le '+jm(x.derniere)+an : '';
+  return '<div class="verdict '+V[2]+'"><span class="vpill">'+esc(V[1])+'</span> <span>'+[t30, t7, esc(dd)].filter(Boolean).join(' · ')+'</span></div>';
+}
+function faireHtml(x){
+  var f = x.faire; if (!f) return ''; var gd = gesteDef(f.g), b = f.b, bh = '';
+  if (b && b.volet && b.kid) bh = '<button type="button" class="b prim" data-volet="'+esc(b.volet)+'" data-kid="'+esc(b.kid)+'"'+(b.val != null ? ' data-val="'+esc(b.val)+'"' : '')+'>'+esc(b.texte)+'</button>';
+  else if (b) bh = dBtn(b, true);
+  return '<div class="pb faire f-'+gd[2]+'"><span class="t"><b>Ce que je ferais :</b> '+esc(f.t)+'</span>'+(bh ? '<div class="bb">'+bh+'</div><div class="res" data-res="pb-faire"></div>' : '')+'</div>';
+}
+function soirGroupe(k, l, num, ouv){
+  var gd = gesteDef(k), MAX = 3, vis = ouv[k] ? l : l.slice(0, MAX);
+  return '<div class="geste '+gd[2]+'" data-g="'+k+'"><div class="gt"><i>'+(gd[4] === 'etat' ? (k === 'fait' ? '✔' : '…') : num)+'</i><b>'+esc(gd[1])+'</b><span class="n">'+l.length+'</span><small>'+esc(gd[3])+'</small></div>'
+    + vis.map(function(x){ var f = x.faire; return '<div class="gl"><button type="button" class="gn" data-soir="'+esc(x.cid)+'" title="Voir sa carte">'+esc(x.nom)+'</button><span class="gf">'+esc(f.court || '')+'</span><span class="ga">'+(f.b && f.b.lien ? '<a class="b petit prim" href="'+esc(f.b.lien)+'" target="_blank" rel="noopener">'+(/dexem/i.test(f.b.lien) ? 'Dexem ↗' : 'Google Ads ↗')+'</a>' : '')+'<button type="button" class="b petit" data-soir="'+esc(x.cid)+'">Voir sa carte ▸</button></span></div>'; }).join('')
+    + (l.length > MAX ? '<button type="button" class="b lien" data-soir-plus="'+k+'">'+(ouv[k] ? 'Replier ▴' : (l.length - MAX === 1 ? 'Voir l\'autre ▾' : 'Voir les '+(l.length - MAX)+' autres ▾'))+'</button>' : '')+'</div>';
+}
+function soirHtml(M){
+  var G = {}, sans = {}, ouv = window.__SOIR_OUV__ || {}, num = 0, nG = 0, nP = 0;
+  GESTES_SOIR.forEach(function(q){ G[q[0]] = []; });
+  M.cartes.forEach(function(x){ if ((x.archive && !x.n.on) || !x.faire) return; if (G[x.faire.g]) G[x.faire.g].push(x); else sans[x.faire.g] = (sans[x.faire.g]||0) + 1; });
+  GESTES_SOIR.forEach(function(q){ G[q[0]].sort(function(a, b){ return (q[0] === 'monter' ? (a.v.cpd - b.v.cpd) : (b.v.c30 - a.v.c30)) || a.nom.localeCompare(b.nom); }); if (!q[4]) nG += G[q[0]].length; else if (q[4] === 'proposer') nP += G[q[0]].length; });
+  var h = '<section class="soir" id="soir" aria-label="Le plus important ce soir"><div class="soir-tete"><h2>Le plus important ce soir</h2> <p>'+(nG ? '<b>'+nG+' geste'+(nG > 1 ? 's' : '')+' pour toi</b>, du plus urgent au moins urgent' : '<b>Rien d\'urgent ce soir</b>')+(nP ? ' · '+nP+' à proposer aux clients' : '')+' · chiffres Google des 30 derniers jours</p></div>';
+  h += '<div class="vtuiles" role="group" aria-label="Les comptes par verdict">'+VERDICTS.map(function(v){ var n = (M.tot.v||{})[v[0]] || 0; return '<button type="button" class="vt '+v[2]+(window.__VERDICT__ === v[0] ? ' on' : '')+'" data-verdict="'+v[0]+'"'+(n ? '' : ' disabled')+' aria-pressed="'+(window.__VERDICT__ === v[0])+'"><b>'+n+'</b> <span>'+esc(v[1])+'</span></button>'; }).join('')+'</div>';
+  GESTES_SOIR.forEach(function(q){ if (q[4] || !G[q[0]].length) return; num++; h += soirGroupe(q[0], G[q[0]], num, ouv); });
+  if (nP) { h += '<div class="proposer"><button type="button" class="b plus" data-soir-plus="proposer" aria-expanded="'+!!ouv.proposer+'">'+(ouv.proposer ? 'Replier « À proposer aux clients » ▴' : 'À proposer aux clients · '+nP+' ▾')+'</button>';
+    if (ouv.proposer) GESTES_SOIR.forEach(function(q){ if (q[4] !== 'proposer' || !G[q[0]].length) return; num++; h += soirGroupe(q[0], G[q[0]], num, ouv); });
+    h += '</div>'; }
+  GESTES_SOIR.forEach(function(q){ if (q[4] === 'etat' && G[q[0]].length) h += soirGroupe(q[0], G[q[0]], 0, ouv); });
+  var s = SANS_GESTE.filter(function(q){ return sans[q[0]]; }).map(function(q){ return sans[q[0]]+' '+(sans[q[0]] > 1 ? q[4] : q[3]); });
+  if (s.length) h += '<p class="soir-rien">Rien à faire ce soir : '+esc(s.join(' · '))+'.</p>';
+  var vag = FAM.filter(function(f){ return f[3] === 'regler' && !OPT_FAM_CACHEES[f[0]] && M.tot.fam[f[0]]; });
+  if (vag.length) h += '<div class="soir-vagues"><span>À confier à Claude et Céline :</span>'+vag.map(function(f){ return '<button type="button" class="b petit" data-fam="'+f[0]+'"><i class="pt '+f[2]+'"></i>'+esc(f[1])+' · '+M.tot.fam[f[0]]+'</button>'; }).join('')+'</div>';
+  return h+'</section>';
+}
+function listeParGeste(g){
+  var ordre = GESTES_SOIR.map(function(q){ return q[0]; }).concat(SANS_GESTE.map(function(q){ return q[0]; })), par = {}, h = '';
+  g.forEach(function(it){ var k = it.x.faire ? it.x.faire.g : 'veille'; (par[k] = par[k] || []).push(it); });
+  ordre.forEach(function(k){ var l = par[k]; if (!l || !l.length) return; var gd = gesteDef(k);
+    l.sort(function(a, b){ return (k === 'monter' ? (a.x.v.cpd - b.x.v.cpd) : (b.x.v.c30 - a.x.v.c30)) || a.x.nom.localeCompare(b.x.nom); });
+    h += '<h3 class="grp-soir '+gd[2]+'">'+esc(gd[1])+' · '+l.length+'</h3>'+l.map(function(it){ return carteOpt(it.x, it.as, it.autres); }).join(''); });
+  return h;
+}
+function listeMeilleur(g, motP, pireGrp, pireTot){ var prec = '', sh = ''; g.forEach(function(it, i){ var gr = pireGrp(it); if (gr[1] !== prec) { sh += '<h3 class="grp-pire '+gr[0]+'">'+esc(gr[1])+'</h3>'; prec = gr[1]; } sh += '<div class="pire"><div class="rang">'+(i+1)+'</div>'+carteOpt(it.x, it.as, it.autres)+(pireTot(it) ? '<p class="tot-note">Moins de 150 € dépensés '+esc(motP)+' : trop tôt pour juger.</p>' : '')+'</div>'; }); return sh; }
+function versListe(){ var l = document.getElementById('liste-opt'); if (l) { try { l.scrollIntoView({ block: 'start' }); } catch (e) { window.scrollTo(0, 0); } } else window.scrollTo(0, 0); }
+function voletEnVue(cid){ var c = document.getElementById('c-'+cid), vE = c && c.querySelector('.volet'); if (vE) { try { vE.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} } var inp = document.getElementById('m-'+cid.replace(/\D/g,'')); if (inp) { try { inp.focus({ preventScroll: true }); inp.select(); } catch (e) {} } }
+function allerA(cid){
+  var el = document.getElementById('c-'+cid);
+  if (!el || FILTRE !== 'optimiser') { window.__VERDICT__ = ''; window.__OPT_SEUL__ = false; window.__OPT_CHER__ = false; window.__OPT_SOIXANTE__ = false; window.__RECH__ = ''; if (FILTRE !== 'optimiser') { FILTRE = 'optimiser'; rendreMenu(calculer(D)); } rendreCartes(); el = document.getElementById('c-'+cid); }
+  if (!el) return;
+  try { el.scrollIntoView({ block: 'start' }); } catch (e) { el.scrollIntoView(); }   /* sans glisser : le saut est immédiat, la surbrillance montre où on est */
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  var r = document.getElementById('retour-soir'); if (r) r.hidden = false; window.__ALLER_T__ = Date.now();
+}
+window.addEventListener('scroll', function(){ var r = document.getElementById('retour-soir'); if (r && !r.hidden && window.scrollY < 120 && Date.now() - (window.__ALLER_T__||0) > 400) r.hidden = true; }, { passive: true });
 
 /* ---------- 2. Le dessin : squelette unique (ligne · problèmes repliés · pubs repliées · 5 boutons · note) ---------- */
 /* v5.1 (31/10, Enzo 5 h 48 : « elagueur → Élagueur », « tapissier → Autre : Tapissier décorateur ébéniste » n'étaient pas des changements de métier) : même métier si, sans accents ni majuscules ni « Autre : », les deux mots se valent ou l'un contient l'autre ; une fiche « Autre : … » ne déclenche jamais l'alerte (seul « A → B » écrit dans le tableau le fait). */
@@ -1027,8 +1218,8 @@ function ligneDe(x){
   var etat = x.archive ? '<b>archivé</b>'+(x.n.on ? ' · <b>'+pubsMot(x.n.on)+' encore allumée'+(x.n.on>1?'s':'')+'</b>' : '') : (x.n.pubs ? '<b>'+pubsMot(x.n.on)+' allumée'+(x.n.on>1?'s':'')+'</b> sur '+x.n.pubs+' · <b>'+eur(x.n.budgetOn)+'</b> par jour'+(x.n.on ? '' : ' · en veille') : '<b>pas de pub</b>');
   /* v5.19 (Enzo 2/11 05 h 48) : l'en-tête ne montre que les conversions comptées par Google (celles des pubs listées) */
   var nP = chiffresDe(x), cpdH = cpdHtml(nP);   /* v5.28 : la période choisie en haut de la liste (depuis le début au départ) */
-  h += '<div class="ligne"><i class="dot '+x.couleur+'"></i><div class="qui"><div class="nom"><a href="'+esc(lienCompte(x.c))+'" target="_blank" rel="noopener">'+esc(x.nom)+'</a><small>'+esc(x.sous)+'</small></div><div class="etat">'+etat+'</div></div>'
-     + '<div class="chiffres"><b>'+eur(nP.cout)+'</b> dépensés · <b>'+nconv(nP.conv)+'</b> conv<br>'+cpdH+'<small'+(perChoisie() ? ' class="pm"' : '')+'>'+esc(periodeMot(x))+'</small>'+statsCompte(x)+'</div></div>';
+  h += '<div class="ligne"><i class="dot '+x.couleur+'"></i><div class="qui"><div class="nom"><a href="'+esc(lienCompte(x.c))+'" target="_blank" rel="noopener">'+esc(x.nom)+'</a><small>'+esc(x.sous)+'</small></div><div class="etat">'+etat+'</div><a class="gads" href="'+esc(lienCompte(x.c))+'" target="_blank" rel="noopener" title="Ouvrir son compte Google Ads">Google Ads ↗</a></div>'
+     + '<div class="chiffres"><b>'+eur(nP.cout)+'</b> dépensés · <b>'+nconv(nP.conv)+'</b> conv<br>'+cpdH+'<small'+(perChoisie() ? ' class="pm"' : '')+'>'+esc(periodeMot(x))+'</small>'+statsCompte(x)+'</div></div>'+verdictHtml(x);
   return h;
 }
 /* v5.3 (Enzo 31/10 7 h 11 : « je cherche à optimiser les comptes de mes clients mais je ne trouve pas qui je dois allumer, éteindre, lancer ; regroupe tout ce qu'il faut optimiser ») :
@@ -1036,7 +1227,7 @@ function ligneDe(x){
 var OPT = [ ['optimiser','Tous mes clients','bleu','Chaque client une fois, ses pubs et tes commandes : Arrêter · Rallumer · Budget sur chaque pub, Nouvelle campagne, Budget, Arrêter toutes. Ses autres problèmes (site, branchement, message) sont dans leur famille, en vague.'] ];   /* v5.4 (Enzo 7 h 20 : « mets tous les clients au même endroit et je me débrouille ») */
 var OPT_FAM_CACHEES = { cher: 1, ancienne: 1 };   /* ces familles ne sont plus dans le menu : leurs gestes sont dans « À optimiser » (toujours dans « Tout le monde ») */
 function gesteDe(a){ var b = a && a.b; if (!b) return ''; if (b.type === 'eteindre' || b.type === 'arreter_tout') return 'opt_arreter'; if (b.type === 'budget_compte') return 'opt_budget'; if (b.type === 'activer' || a.n === '29' || a.n === '24') return 'opt_rallumer'; if (b.type === 'nouvelle' || b.type === 'refaire') return 'opt_nouvelle'; return ''; }
-function optDe(cartes){ var l = []; cartes.forEach(function(x){ if (x.archive && !x.n.on) return; var as = x.pbs.filter(function(a){ return gesteDe(a); }); l.push({ x: x, as: as, autres: famillesAutres(x) }); });
+function optDe(cartes){ var l = []; cartes.forEach(function(x){ if (x.archive && !x.n.on) return; var as = gesteSoir(x); l.push({ x: x, as: as, autres: famillesAutres(x) }); });
   var rang = { rouge: 0, orange: 1, bleu: 2, vert: 3, gris: 4 }; l.sort(function(p, q){ var cp = p.as.length ? rang[p.as[0].c] : 9, cq = q.as.length ? rang[q.as[0].c] : 9; return (cp - cq) || (q.x.n.cout - p.x.n.cout) || p.x.nom.localeCompare(q.x.nom); });
   return { optimiser: l }; }
 function famillesAutres(x){ return (x.familles || []).filter(function(k){ return !OPT_FAM_CACHEES[k] && k !== 'archives'; }).map(function(k){ return FAM.filter(function(f){ return f[0] === k; })[0]; }).filter(Boolean); }
@@ -1046,6 +1237,7 @@ function carteOpt(x, as, autres){
   h += ligneDe(x);
   h += panierCarte(x);
   h += x.gris.map(dGris).join('');
+  h += faireHtml(x); var vF = OUV.volet[x.cid] || null; if (vF && vF.depuis === 'faire') h += dVolet(x, vF);   /* v5.35 : le volet ouvert par « Ce que je ferais » s'ouvre sous lui */
   /* Enzo 7 h 25 : « pas de message en rouge, juste ses campagnes et toutes les options » → pas de phrase, pubs ouvertes d'office */
   var ouvP = (x.cid in OUV.pubs) ? !!OUV.pubs[x.cid] : true;
   if (x.n.pubs) { h += '<button type="button" class="b plus voir" data-plier="pubs">'+(ouvP ? 'Replier' : 'Voir')+' '+(x.n.pubs > 1 ? 'les '+x.n.pubs+' pubs' : 'la pub')+' '+(ouvP ? '▴' : '▾')+'</button>';
@@ -1059,7 +1251,7 @@ function carteOpt(x, as, autres){
      + '<button type="button" class="b danger'+(v && v.type === 'arreter' ? ' plein' : '')+'" data-volet="arreter"'+(x.n.onLibre ? '' : ' disabled title="aucune pub allumée"')+'>Arrêter toutes les pubs</button>'
      + '<button type="button" class="b'+(v && v.type === 'note' ? ' prim' : '')+'" data-volet="note">Note</button>'
      + '</div>';
-  if (v) h += dVolet(x, v);
+  if (v && v.depuis !== 'faire') h += dVolet(x, v);
   h += '<div class="res" data-res="compte"></div>';
   if (autres.length) h += '<p class="autres">Aussi à régler, en vague : '+autres.map(function(f){ return '<button type="button" class="lien" data-fam="'+f[0]+'">'+esc(f[1])+'</button>'; }).join(' · ')+'</p>';
   var n0 = x.notes.filter(function(n){ return !/→/.test(String(n.par||'')) && !/^Dexem relié/.test(String(n.note||'')); })[0]; h += '<div class="note">'+(n0 ? 'Ta dernière note, le '+jm(n0.quand)+' : « '+esc(n0.note)+' »' : 'Pas encore de note.')+'</div>';
@@ -1121,7 +1313,7 @@ function rendreCartes(){
   if (q) cs = cs.filter(function(x){ return (x.nom+' '+x.sous).toLowerCase().indexOf(q) >= 0; });
   var h = '';
   var o = OPT.filter(function(o){ return o[0] === FILTRE; })[0];
-  if (o) { var g = M.opt.optimiser || [], nG = g.filter(function(it){ return it.as.length; }).length; if (q) g = g.filter(function(it){ return (it.x.nom+' '+it.x.sous).toLowerCase().indexOf(q) >= 0; }); if (window.__OPT_SEUL__) g = g.filter(function(it){ return it.as.length; });
+  if (o) { var g = M.opt.optimiser || [], nG = g.filter(function(it){ return it.as.length; }).length; if (q) g = g.filter(function(it){ return (it.x.nom+' '+it.x.sous).toLowerCase().indexOf(q) >= 0; }); if (window.__OPT_SEUL__) g = g.filter(function(it){ return it.as.length; }); if (window.__VERDICT__) g = g.filter(function(it){ return it.x.v && it.x.v.k === window.__VERDICT__; });
     var motP = perChoisie() ? perMot() : 'depuis le début';
     var cher = function(it){ var n = chiffresDe(it.x); return n.conv > 0 ? (n.cout / n.conv) > SEUIL_ROUGE : n.cout > MIN_DEPENSE; }, nC = (M.opt.optimiser || []).filter(cher).length; if (window.__OPT_CHER__) g = g.filter(cher);
     var cher60 = function(it){ var n = chiffresDe(it.x); return n.conv > 0 ? (n.cout / n.conv) > SEUIL_60 : n.cout > SEUIL_60; }, nC60 = (M.opt.optimiser || []).filter(cher60).length; if (window.__OPT_SOIXANTE__) g = g.filter(cher60);   /* v5.33 (Enzo 5/12 09 h 33) : plus de 60 € la demande, ou plus de 60 € dépensés sans aucune demande */
@@ -1129,13 +1321,15 @@ function rendreCartes(){
     var pireTot = function(it){ var n = chiffresDe(it.x); return n.cout > 0 && n.cout < MIN_DEPENSE; };
     var pireGrp = function(it){ var n = chiffresDe(it.x), c = n.conv > 0 ? n.cout / n.conv : 0; if (!(n.cout > 0)) return ['tot', perChoisie() ? 'Rien dépensé '+perMot() : 'Rien dépensé']; if (!n.conv) return ['sans', perChoisie() ? 'Dépensent sans aucune demande chez Google '+perMot() : 'Dépensent et n’ont jamais eu une demande chez Google']; if (c > SEUIL_ROUGE) return ['rouge', 'Trop cher : plus de 90 € la demande']; if (c >= SEUIL_OK) return ['orange', 'À surveiller : entre 70 et 90 € la demande']; return ['vert', 'Ça marche : moins de 70 € la demande']; };
     if (window.__OPT_PIRE__) g = g.slice().sort(function(a, b){ var ka = pireCle(a), kb = pireCle(b); return (ka[0] - kb[0]) || (ka[1] - kb[1]) || String(a.x.nom).localeCompare(String(b.x.nom)); });   /* v5.25 : plus de 90 € la conversion depuis le début (chiffres Google de l'en-tête), ou dépense sans aucune conversion */
-    h = bandePer(M)+'<h2>À optimiser · toi <span>'+g.length+'</span></h2><p class="sous-liste">'+esc(o[3])+'</p><p class="sous-liste"><button type="button" class="b petit'+(window.__OPT_SEUL__ ? ' prim' : '')+'" data-opt-seul="1">'+(window.__OPT_SEUL__ ? '✓ ' : '')+'Seulement ceux avec un geste conseillé · '+nG+'</button> <button type="button" class="b petit'+(window.__OPT_SOIXANTE__ ? ' prim' : '')+'" data-opt-soixante="1">'+(window.__OPT_SOIXANTE__ ? '✓ ' : '')+'Plus de 60 € la conversion '+motP+' · '+nC60+'</button> <button type="button" class="b petit'+(window.__OPT_CHER__ ? ' prim' : '')+'" data-opt-cher="1">'+(window.__OPT_CHER__ ? '✓ ' : '')+'Plus de 90 € la conversion '+motP+' · '+nC+'</button> <button type="button" class="b petit'+(window.__OPT_PIRE__ ? ' prim' : '')+'" data-opt-pire="1">'+(window.__OPT_PIRE__ ? '✓ Du pire au moins pire' : 'Du pire au moins pire · '+M.opt.optimiser.length)+'</button>'+((window.__OPT_SEUL__ || window.__OPT_SOIXANTE__ || window.__OPT_CHER__ || window.__OPT_PIRE__) ? ' <button type="button" class="b petit" data-opt-tous="1">Tous mes clients · '+M.opt.optimiser.length+'</button>' : '')+'</p>'+(window.__OPT_PIRE__ ? '<p class="sous-liste">D’abord ceux qui dépensent sans aucune demande, puis le plus cher par demande chez Google en haut, le moins cher en bas, '+esc(motP)+'. Même carte, mêmes boutons.</p>' : '')+(g.length ? (window.__OPT_PIRE__ ? (function(){ var prec = '', sh = ''; g.forEach(function(it, i){ var gr = pireGrp(it); if (gr[1] !== prec) { sh += '<h3 class="grp-pire '+gr[0]+'">'+esc(gr[1])+'</h3>'; prec = gr[1]; } sh += '<div class="pire"><div class="rang">'+(i+1)+'</div>'+carteOpt(it.x, it.as, it.autres)+(pireTot(it) ? '<p class="tot-note">Moins de 150 € dépensés '+esc(motP)+' : trop tôt pour juger.</p>' : '')+'</div>'; }); return sh; })() : g.map(function(it){ return carteOpt(it.x, it.as, it.autres); }).join('')) : '<p class="vide">Personne ici.</p>'); document.getElementById('cartes').innerHTML = h; document.getElementById('attente').style.display = 'none'; return; }
+    var meilleurCle = function(it){ var n = chiffresDe(it.x), c = n.conv > 0 ? n.cout / n.conv : 0; return !(n.cout > 0) ? [3, 0] : (!n.conv ? [2, n.cout] : [1, c]); };   /* v5.35 : le contraire exact du pire au moins pire */
+    if (window.__OPT_MEILLEUR__ && !window.__OPT_PIRE__) g = g.slice().sort(function(a, b){ var ka = meilleurCle(a), kb = meilleurCle(b); return (ka[0] - kb[0]) || (ka[1] - kb[1]) || String(a.x.nom).localeCompare(String(b.x.nom)); });
+    h = (q ? '' : soirHtml(M))+bandePer(M)+'<h2 id="liste-opt">À optimiser · toi <span>'+g.length+'</span></h2><p class="sous-liste">'+esc(o[3])+'</p><p class="sous-liste"><button type="button" class="b petit'+(window.__OPT_SEUL__ ? ' prim' : '')+'" data-opt-seul="1">'+(window.__OPT_SEUL__ ? '✓ ' : '')+'Seulement ceux avec un geste conseillé · '+nG+'</button> <button type="button" class="b petit'+(window.__OPT_SOIXANTE__ ? ' prim' : '')+'" data-opt-soixante="1">'+(window.__OPT_SOIXANTE__ ? '✓ ' : '')+'Plus de 60 € la conversion '+motP+' · '+nC60+'</button> <button type="button" class="b petit'+(window.__OPT_CHER__ ? ' prim' : '')+'" data-opt-cher="1">'+(window.__OPT_CHER__ ? '✓ ' : '')+'Plus de 90 € la conversion '+motP+' · '+nC+'</button> <button type="button" class="b petit'+(window.__OPT_PIRE__ ? ' prim' : '')+'" data-opt-pire="1">'+(window.__OPT_PIRE__ ? '✓ Du pire au moins pire' : 'Du pire au moins pire · '+M.opt.optimiser.length)+'</button>'+' <button type="button" class="b petit'+(window.__OPT_MEILLEUR__ && !window.__OPT_PIRE__ ? ' prim' : '')+'" data-opt-meilleur="1">'+(window.__OPT_MEILLEUR__ && !window.__OPT_PIRE__ ? '✓ Du meilleur au moins bon' : 'Du meilleur au moins bon · '+M.opt.optimiser.length)+'</button>'+(window.__VERDICT__ ? ' <button type="button" class="b petit prim" data-verdict="'+esc(window.__VERDICT__)+'" title="Enlever ce filtre">✓ '+esc(verdictLib(window.__VERDICT__))+' · '+g.length+'</button>' : '')+((window.__OPT_SEUL__ || window.__OPT_SOIXANTE__ || window.__OPT_CHER__ || window.__OPT_PIRE__ || window.__OPT_MEILLEUR__ || window.__VERDICT__) ? ' <button type="button" class="b petit" data-opt-tous="1">Tous mes clients · '+M.opt.optimiser.length+'</button>' : '')+'</p>'+(window.__OPT_PIRE__ ? '<p class="sous-liste">D’abord ceux qui dépensent sans aucune demande, puis le plus cher par demande chez Google en haut, le moins cher en bas, '+esc(motP)+'. Même carte, mêmes boutons.</p>' : '')+(window.__OPT_MEILLEUR__ && !window.__OPT_PIRE__ ? '<p class="sous-liste">Le moins cher par demande chez Google en haut, '+esc(motP)+' ; puis ceux qui dépensent sans demande, puis rien dépensé. Même carte, mêmes boutons.</p>' : '')+(!window.__OPT_PIRE__ && !window.__OPT_MEILLEUR__ ? '<p class="sous-liste">Rangés comme « Ce soir » : le geste le plus urgent d’abord, puis ceux où il n’y a rien à faire.</p>' : '')+(g.length ? (window.__OPT_PIRE__ ? (function(){ var prec = '', sh = ''; g.forEach(function(it, i){ var gr = pireGrp(it); if (gr[1] !== prec) { sh += '<h3 class="grp-pire '+gr[0]+'">'+esc(gr[1])+'</h3>'; prec = gr[1]; } sh += '<div class="pire"><div class="rang">'+(i+1)+'</div>'+carteOpt(it.x, it.as, it.autres)+(pireTot(it) ? '<p class="tot-note">Moins de 150 € dépensés '+esc(motP)+' : trop tôt pour juger.</p>' : '')+'</div>'; }); return sh; })() : (window.__OPT_MEILLEUR__ ? listeMeilleur(g, motP, pireGrp, pireTot) : listeParGeste(g))) : '<p class="vide">Personne ici.</p>'); document.getElementById('cartes').innerHTML = h; document.getElementById('attente').style.display = 'none'; return; }
   if (q || FILTRE === 'tout') { FAM.filter(function(f){ return f[0] !== 'tout'; }).forEach(function(f){ var l = cs.filter(function(x){ return x.famille === f[0]; }); if (!l.length) return; h += '<h2>'+esc(f[1])+' <span>'+l.length+'</span></h2>'+vaguesHtml(l, f[0])+l.map(carte).join(''); }); if (!h) h = '<p class="vide">Personne ne s\'appelle comme ça.</p>'; }
   else { var f = FAM.filter(function(f){ return f[0] === FILTRE; })[0], l = cs.filter(function(x){ return f && f[3] === 'regler' ? x.familles.indexOf(FILTRE) >= 0 : x.famille === FILTRE; }); h = '<h2>'+esc(f ? f[1] : '')+' <span>'+l.length+'</span></h2>'+(l.length ? vaguesHtml(l, FILTRE)+l.map(carte).join('') : '<p class="vide">Personne dans cette famille.</p>'); }
   document.getElementById('cartes').innerHTML = bandePer(M)+h; document.getElementById('attente').style.display = 'none';
 }
 function rendreTout(){ rendrePanier(); var M = calculer(D); if (!FILTRE) { FILTRE = 'optimiser'; } rendreMenu(M); rendreCartes(); }
-function redessiner(cid){ var old = document.getElementById('c-'+cid); if (!old) { rendreTout(); return; } var M = calculer(D), x = M.cartes.filter(function(c){ return c.cid === cid; })[0]; if (!x) { rendreTout(); return; } if (FILTRE === 'optimiser' && old.classList.contains('opt')) { old.outerHTML = carteOpt(x, x.pbs.filter(function(a){ return gesteDe(a); })); } else old.outerHTML = carte(x); rendreMenu(M); }
+function redessiner(cid){ var old = document.getElementById('c-'+cid); if (!old) { rendreTout(); return; } var M = calculer(D), x = M.cartes.filter(function(c){ return c.cid === cid; })[0]; if (!x) { rendreTout(); return; } if (FILTRE === 'optimiser' && old.classList.contains('opt')) { old.outerHTML = carteOpt(x, gesteSoir(x)); } else old.outerHTML = carte(x); var sO = document.getElementById('soir'); if (sO) sO.outerHTML = soirHtml(M); rendreMenu(M); }
 function ouvrirPubs(cid){ OUV.pubs[cid] = true; redessiner(cid); }
 
 /* ---------- 2 ter. FICHE EXPRESS (v5.6, Enzo 31/10 16 h 20 → 16 h 58 UTC : « rajoute un bouton sur la carte pour les cas comme Fortin : ça me demande le rayon, après c'est à toi de chercher… fais le bouton, go, et qu'il fonctionne ») ----------
@@ -1363,13 +1557,18 @@ document.addEventListener('change', function(e){
 /* ---------- 3. Les clics : plier, volets, ordres ---------- */
 document.addEventListener('click', function(e){
   var t = e.target.closest('button'); if (!t) return;
+  if (t.hasAttribute('data-soir')) { allerA(t.getAttribute('data-soir')); return; }   /* v5.35 : « Ce soir » → sa carte */
+  if (t.hasAttribute('data-soir-plus')) { var gS = t.getAttribute('data-soir-plus'); window.__SOIR_OUV__ = window.__SOIR_OUV__ || {}; window.__SOIR_OUV__[gS] = !window.__SOIR_OUV__[gS]; rendreCartes(); var gE = document.querySelector('.geste[data-g="'+gS+'"]'); if (gE) { try { gE.scrollIntoView({ block: 'nearest' }); } catch (eG) {} } return; }
+  if (t.hasAttribute('data-retour-soir')) { var sO = document.getElementById('soir'); if (sO) { try { sO.scrollIntoView({ block: 'start' }); } catch (eR) { sO.scrollIntoView(); } } else window.scrollTo(0, 0); t.hidden = true; return; }
+  if (t.hasAttribute('data-verdict')) { var vK = t.getAttribute('data-verdict'); window.__VERDICT__ = window.__VERDICT__ === vK ? '' : vK; if (FILTRE !== 'optimiser') { FILTRE = 'optimiser'; rendreMenu(calculer(D)); } rendreCartes(); if (window.__VERDICT__) versListe(); return; }
+  if (t.hasAttribute('data-opt-meilleur')) { window.__OPT_MEILLEUR__ = !(window.__OPT_MEILLEUR__ && !window.__OPT_PIRE__); if (window.__OPT_MEILLEUR__) window.__OPT_PIRE__ = false; rendreCartes(); versListe(); return; }
   var fam = t.getAttribute('data-fam'); if (fam) { FILTRE = fam; var M = calculer(D); rendreMenu(M); rendreCartes(); window.scrollTo(0, 0); return; }
   if (t.hasAttribute('data-per')) { window.__PER__ = t.getAttribute('data-per') || ''; rendreCartes(); return; }   /* v5.28 */
-  if (t.hasAttribute('data-opt-seul')) { window.__OPT_SEUL__ = !window.__OPT_SEUL__; rendreCartes(); window.scrollTo(0, 0); return; }
-  if (t.hasAttribute('data-opt-pire')) { window.__OPT_PIRE__ = !window.__OPT_PIRE__; rendreCartes(); window.scrollTo(0, 0); return; }   /* v5.26 ; v5.33 : le tri ne coupe plus les filtres */
-  if (t.hasAttribute('data-opt-cher')) { window.__OPT_CHER__ = !window.__OPT_CHER__; if (window.__OPT_CHER__) { window.__OPT_SOIXANTE__ = false; window.__OPT_PIRE__ = true; } rendreCartes(); window.scrollTo(0, 0); return; }   /* v5.33 : un filtre de prix allume le tri */
-  if (t.hasAttribute('data-opt-soixante')) { window.__OPT_SOIXANTE__ = !window.__OPT_SOIXANTE__; if (window.__OPT_SOIXANTE__) { window.__OPT_CHER__ = false; window.__OPT_PIRE__ = true; } rendreCartes(); window.scrollTo(0, 0); return; }   /* v5.33 */
-  if (t.hasAttribute('data-opt-tous')) { window.__OPT_SEUL__ = false; window.__OPT_CHER__ = false; window.__OPT_SOIXANTE__ = false; window.__OPT_PIRE__ = false; rendreCartes(); window.scrollTo(0, 0); return; }   /* v5.33 */
+  if (t.hasAttribute('data-opt-seul')) { window.__OPT_SEUL__ = !window.__OPT_SEUL__; rendreCartes(); versListe(); return; }
+  if (t.hasAttribute('data-opt-pire')) { window.__OPT_PIRE__ = !window.__OPT_PIRE__; if (window.__OPT_PIRE__) window.__OPT_MEILLEUR__ = false; rendreCartes(); versListe(); return; }   /* v5.26 ; v5.33 : le tri ne coupe plus les filtres */
+  if (t.hasAttribute('data-opt-cher')) { window.__OPT_CHER__ = !window.__OPT_CHER__; if (window.__OPT_CHER__) { window.__OPT_SOIXANTE__ = false; window.__OPT_PIRE__ = true; window.__OPT_MEILLEUR__ = false; } rendreCartes(); versListe(); return; }   /* v5.33 : un filtre de prix allume le tri */
+  if (t.hasAttribute('data-opt-soixante')) { window.__OPT_SOIXANTE__ = !window.__OPT_SOIXANTE__; if (window.__OPT_SOIXANTE__) { window.__OPT_CHER__ = false; window.__OPT_PIRE__ = true; window.__OPT_MEILLEUR__ = false; } rendreCartes(); versListe(); return; }   /* v5.33 */
+  if (t.hasAttribute('data-opt-tous')) { window.__OPT_SEUL__ = false; window.__OPT_CHER__ = false; window.__OPT_SOIXANTE__ = false; window.__OPT_PIRE__ = false; window.__OPT_MEILLEUR__ = false; window.__VERDICT__ = ''; rendreCartes(); versListe(); return; }   /* v5.33 */
   var cand = t.getAttribute('data-cand'); if (cand) { var cidC = t.getAttribute('data-cid'), vC = OUV.volet[cidC]; if (vC && vC.type === 'fiche') { vC.champs = vC.champs || {}; vC.champs.siret = cand; redessiner(cidC); } return; }
   var pa = t.getAttribute('data-panier'); if (pa) { if (pa === 'envoyer') envoyerPanier(); else if (pa === 'voir') { PANIER_OUVERT = !PANIER_OUVERT; rendrePanier(); } else if (pa === 'vider') { PANIER = []; PANIER_RES = null; Object.keys(VAGUES).forEach(function(k){ if (VAGUES[k] && VAGUES[k].panier) delete VAGUES[k]; }); panierSauver(); rendreTout(); } else if (pa === 'fermer') { PANIER_RES = null; rendrePanier(); } return; }
   var pr = t.getAttribute('data-panier-retirer'); if (pr) { retirerPanier(pr); rendreTout(); return; }
@@ -1383,7 +1582,7 @@ document.addEventListener('click', function(e){
   if (t.getAttribute('data-ouvrir') === 'pubs') { OUV.pubs[cid] = true; redessiner(cid); return; }
   var zn = t.getAttribute('data-zone'); if (zn !== null) { var vZ = OUV.volet[cid]; if (vZ && vZ.type === 'nouvelle') { vZ.zone = parseInt(zn, 10) || 0; majAvant(cid); } return; }   /* v5.32 : garder ou agrandir la zone de la nouvelle campagne */
   var px = t.getAttribute('data-px'); if (px) { var vP = OUV.volet[cid]; if (vP && vP.type === 'prix') { vP[px] = !vP[px]; redessiner(cid); } return; }   /* v5.30 : voir / replier les mots du volet « Prix du clic » */
-  var vol = t.getAttribute('data-volet'); if (vol) { var kid = t.getAttribute('data-kid'); var cle = kid ? cid+'|'+kid : cid; if (OUV.volet[cle] && OUV.volet[cle].type === vol) delete OUV.volet[cle]; else OUV.volet[cle] = { type: vol, val: null, pub: t.getAttribute('data-pub') || '' }; if (kid) OUV.pubs[cid] = true; if (t.closest('.pb')) OUV.pb[cid] = true; redessiner(cid); if (vol === 'fiche' && OUV.volet[cle]) chargerFiche(cid); if (vol === 'prix' && OUV.volet[cle]) chargerPrix(cid);
+  var vol = t.getAttribute('data-volet'); if (vol) { var kid = t.getAttribute('data-kid'); var cle = kid ? cid+'|'+kid : cid; if (OUV.volet[cle] && OUV.volet[cle].type === vol) delete OUV.volet[cle]; else OUV.volet[cle] = { type: vol, val: t.hasAttribute('data-val') ? Number(t.getAttribute('data-val')) : null, pub: t.getAttribute('data-pub') || '' };   /* v5.35 : « Monter / Baisser à N €/j » ouvre le volet de LA pub, N déjà écrit */ if (kid) OUV.pubs[cid] = true; if (t.closest('.pb')) OUV.pb[cid] = true; redessiner(cid); if (vol === 'fiche' && OUV.volet[cle]) chargerFiche(cid); if (vol === 'prix' && OUV.volet[cle]) chargerPrix(cid);
     /* v5.11 : le volet ouvert est amené sous les yeux */ var vEl = document.querySelector('#c-'+cid+' .volet'); if (vEl && OUV.volet[cle]) { try { vEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (eS) {} } if (!kid) { var inp = document.getElementById('m-'+cid.replace(/\D/g,'')); if (inp) { inp.focus(); try { inp.select(); } catch (er) {} } } return; }
   var fer = t.getAttribute('data-fermer'); if (fer) { delete OUV.volet[fer === 'compte' ? cid : cid+'|'+fer]; redessiner(cid); return; }
   var val = t.getAttribute('data-valider'); if (val) { valider(t, cid, val); return; }
@@ -1430,8 +1629,8 @@ async function ordre(btn){
   var cle = btn.closest('.pub') ? 'pub-'+(btn.closest('.pub').getAttribute('data-kid')) : (btn.closest('.pb') && btn.closest('.pb').querySelector('.res') ? btn.closest('.pb').querySelector('.res').getAttribute('data-res') : 'compte');
   var res = resDe(c, cle);
   if (o.type === 'arreter_tout') { var x = calculer(D).cartes.filter(function(k){ return k.cid === cid; })[0]; return macro(btn, o, res, x); }
-  if (o.type === 'budget_compte') { OUV.volet[cid] = { type: 'budget', val: o.valeur }; redessiner(cid); return; }
-  if (o.type === 'nouvelle' && !o.budget_fixe) { OUV.volet[cid] = { type: 'nouvelle', val: null }; redessiner(cid); return; }   /* v5.27 : la case = budget par mois pre-rempli (budgetMoisBase) */
+  if (o.type === 'budget_compte') { OUV.volet[cid] = { type: 'budget', val: o.valeur, depuis: btn.closest('.faire') ? 'faire' : '' }; redessiner(cid); voletEnVue(cid); return; }
+  if (o.type === 'nouvelle' && !o.budget_fixe) { OUV.volet[cid] = { type: 'nouvelle', val: null, depuis: btn.closest('.faire') ? 'faire' : '' }; redessiner(cid); voletEnVue(cid); return; }   /* v5.27 : la case = budget par mois pre-rempli (budgetMoisBase) */
   return lancer(btn, o, res, cid);
 }
 function suite(o, j){
